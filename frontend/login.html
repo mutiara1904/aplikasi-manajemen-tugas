@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masuk · Manajemen Tugas</title><link rel="stylesheet" href="css/style.css?v=2"></head>
+<body class="auth-body"><main class="auth-card auth-login">
+  <div class="auth-logo" aria-hidden="true"><span>MT</span></div>
+  <h1 class="auth-title">Manajemen Tugas Mahasiswa</h1><p class="auth-subtitle">Selamat datang kembali</p>
+  <p id="loginInfo" class="auth-info"></p>
+  <form id="loginForm" novalidate>
+    <div class="form-group"><label class="form-label" for="nim">NIM</label><input class="form-control" id="nim" name="nim" autocomplete="username" placeholder="Nomor Induk Mahasiswa"></div>
+    <div class="form-group"><label class="form-label" for="password">Kata Sandi</label><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" placeholder="Kata Sandi"></div>
+    <div class="form-error" id="loginError"></div><button class="btn btn-primary btn-block" id="loginBtn" type="submit">Masuk</button>
+  </form><p class="auth-footer">Belum punya akun? <a href="register.html">Daftar</a></p>
+</main><script src="js/api.js?v=2"></script><script src="js/auth.js?v=2"></script></body></html>

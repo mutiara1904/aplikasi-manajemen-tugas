@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Tugas Mahasiswa</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body class="auth-body">
+  <div class="auth-card" style="text-align:center">
+    <div class="auth-brand" style="justify-content:center">
+      <span class="brand-logo">MT</span>
+    </div>
+    <h1 class="auth-title">Manajemen Tugas Mahasiswa</h1>
+    <p class="auth-subtitle">Mengalihkan…</p>
+  </div>
+  <script src="js/api.js?v=2"></script>
+  <script>
+    (async () => {
+      try {
+        await API.get("/api/me");
+        window.location.href = "dashboard.html";
+      } catch (_) {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+</body>
+</html>

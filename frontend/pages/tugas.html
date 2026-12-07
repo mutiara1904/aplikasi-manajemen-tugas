@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas · Manajemen Tugas</title>
+  <link rel="stylesheet" href="../css/style.css?v=2" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="section-head">
+          <div class="greeting">
+            <h2>Kelola Tugas</h2>
+            <p>Semua tugas beserta mahasiswa dan mata kuliah terkait.</p>
+          </div>
+          <button class="btn btn-primary" id="addBtn">+ Tambah Tugas</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap">
+            <div class="toolbar" style="flex:1">
+              <div class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+                <input id="searchInput" placeholder="Cari nama tugas atau mata kuliah…" />
+              </div>
+              <select class="form-control" id="filterMahasiswa" style="max-width:200px"></select>
+              <select class="form-control" id="filterMatkul" style="max-width:220px"></select>
+              <select class="form-control" id="filterStatus" style="max-width:190px">
+                <option value="">Semua status</option>
+                <option>Belum Dikerjakan</option>
+                <option>Sedang Dikerjakan</option>
+                <option>Selesai</option>
+              </select>
+            </div>
+          </div>
+          <div id="tableWrap" class="table-wrap">
+            <div class="loading"><div class="spinner"></div>Memuat data…</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="formModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">Tambah Tugas</span>
+        <button class="icon-btn" data-close="formModal">✕</button>
+      </div>
+      <form id="dataForm">
+        <div class="modal-body">
+          <input type="hidden" id="recordId" />
+          <div class="form-group">
+            <label class="form-label" for="nama_tugas">Nama Tugas</label>
+            <input class="form-control" id="nama_tugas" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="deskripsi">Deskripsi</label>
+            <textarea class="form-control" id="deskripsi"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="deadline">Deadline</label>
+              <input class="form-control" id="deadline" type="date" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="status">Status</label>
+              <select class="form-control" id="status">
+                <option>Belum Dikerjakan</option>
+                <option>Sedang Dikerjakan</option>
+                <option>Selesai</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="mahasiswa_id">Mahasiswa</label>
+              <select class="form-control" id="mahasiswa_id"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mata_kuliah_id">Mata Kuliah</label>
+              <select class="form-control" id="mata_kuliah_id"></select>
+            </div>
+          </div>
+          <div class="form-error" id="formError"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="formModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=2"></script>
+  <script src="../js/layout.js?v=2"></script>
+  <script src="../js/tugas.js?v=2"></script>
+</body>
+</html>

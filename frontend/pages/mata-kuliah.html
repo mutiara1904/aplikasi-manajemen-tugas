@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mata Kuliah · Manajemen Tugas</title>
+  <link rel="stylesheet" href="../css/style.css?v=2" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="section-head">
+          <div class="greeting">
+            <h2>Data Mata Kuliah</h2>
+            <p>Kelola daftar mata kuliah dan dosen pengampu.</p>
+          </div>
+          <button class="btn btn-primary" id="addBtn">+ Tambah Mata Kuliah</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Daftar Mata Kuliah</span>
+            <div class="search" style="max-width:280px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input id="searchInput" placeholder="Cari kode, nama, atau dosen…" />
+            </div>
+          </div>
+          <div id="tableWrap" class="table-wrap">
+            <div class="loading"><div class="spinner"></div>Memuat data…</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="formModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">Tambah Mata Kuliah</span>
+        <button class="icon-btn" data-close="formModal">✕</button>
+      </div>
+      <form id="dataForm">
+        <div class="modal-body">
+          <input type="hidden" id="recordId" />
+          <div class="form-group">
+            <label class="form-label" for="kode_mata_kuliah">Kode Mata Kuliah</label>
+            <input class="form-control" id="kode_mata_kuliah" placeholder="CAK3EAB3" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nama_mata_kuliah">Nama Mata Kuliah</label>
+            <input class="form-control" id="nama_mata_kuliah" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nama_dosen">Nama Dosen</label>
+            <input class="form-control" id="nama_dosen" />
+          </div>
+          <div class="form-error" id="formError"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="formModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=2"></script>
+  <script src="../js/layout.js?v=2"></script>
+  <script src="../js/mata-kuliah.js?v=2"></script>
+</body>
+</html>
