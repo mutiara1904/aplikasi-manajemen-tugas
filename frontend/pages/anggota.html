@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anggota · Manajemen Tugas</title>
-  <link rel="stylesheet" href="../css/style.css?v=2" />
+  <link rel="stylesheet" href="../css/style.css?v=3" />
 </head>
 <body>
   <div class="layout">
@@ -12,10 +12,18 @@
     <div class="main">
       <header class="topbar" id="topbar"></header>
       <main class="content">
-        <div class="section-head">
-          <div class="greeting">
+        <div class="greeting section-head">
+          <div>
             <h2>Profil Anggota</h2>
             <p>Daftar anggota kelompok.</p>
+          </div>
+          <span class="hero-count" id="anggotaCount">4 Anggota</span>
+        </div>
+
+        <div class="toolbar anggota-toolbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="searchInput" placeholder="Cari nama atau NIM..." />
           </div>
         </div>
 
@@ -24,8 +32,8 @@
     </div>
   </div>
 
-  <script src="../js/api.js?v=2"></script>
-  <script src="../js/layout.js?v=2"></script>
-  <script src="../js/anggota.js?v=2"></script>
+  <script src="../js/api.js?v=3"></script>
+  <script src="../js/layout.js?v=3"></script>
+  <script src="../js/anggota.js?v=3"></script>
 </body>
 </html>
