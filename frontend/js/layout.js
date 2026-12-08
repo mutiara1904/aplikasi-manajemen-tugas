@@ -1,5 +1,6 @@
 const NAV_ITEMS = [
   { key: "dashboard", label: "Dasbor", href: "dashboard.html", icon: "M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" },
+  { key: "anggota", label: "Anggota", href: "pages/anggota.html", icon: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" },
   { key: "mata-kuliah", label: "Mata Kuliah", href: "pages/mata-kuliah.html", icon: "M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" },
   { key: "tugas", label: "Tugas", href: "pages/tugas.html", icon: "M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" },
 ];
