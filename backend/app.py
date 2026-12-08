@@ -34,7 +34,8 @@ app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://aplikasi-manajemen-tugas-frontend.vercel.app"
+        "https://aplikasi-manajemen-tugas-frontend.vercel.app",
+        "https://aplikasi-manajemen-tugas-frontend-mrcqn4mnz-mutiara1904.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
