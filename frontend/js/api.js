@@ -1,4 +1,4 @@
-const API_BASE = "https://aplikasi-manajemen-tugas.vercel.app";
+const API_BASE = "";
 
 async function request(path, { method = "GET", body, redirectOn401 = true } = {}) {
   const options = {

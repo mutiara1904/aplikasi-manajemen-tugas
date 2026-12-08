@@ -1,0 +1,9 @@
+{
+  "$schema": "openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://aplikasi-manajemen-tugas.vercel.app/api/:path*"
+    }
+  ]
+}
