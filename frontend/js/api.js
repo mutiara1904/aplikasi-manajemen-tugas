@@ -1,4 +1,4 @@
-const API_BASE = "";
+const API_BASE = (window.APP_CONFIG && window.APP_CONFIG.API_BASE) || "";
 
 async function request(path, { method = "GET", body, redirectOn401 = true } = {}) {
   const options = {

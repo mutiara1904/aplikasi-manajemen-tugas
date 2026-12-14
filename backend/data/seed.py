@@ -1,5 +1,6 @@
 """Data contoh opsional, dimuat saat startup bila SEED_DATA=1."""
 
+import config
 from services.security import hash_password
 from services.store import store
 
@@ -14,7 +15,7 @@ def seed():
         "nama": "Mutiara Fauziah",
         "NIM": "103112400197",
         "program_studi": "Teknik Informatika",
-        "password_hash": hash_password("password123"),
+        "password_hash": hash_password(config.SEED_PASSWORD),
     }
 
     mk1 = store.next_id("mata_kuliah")

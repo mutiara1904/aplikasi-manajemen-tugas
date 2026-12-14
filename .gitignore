@@ -8,7 +8,12 @@ venv/
 env/
 .env
 .env.*
+!.env.example
 *.egg-info/
 .pytest_cache/
 .DS_Store
 *.zip
+
+# conda / macOS
+.conda/
+__MACOSX/

@@ -25,6 +25,13 @@ python3 -m venv "$PROJECT_DIR/backend/.venv"
 "$PROJECT_DIR/backend/.venv/bin/pip" install --upgrade pip
 "$PROJECT_DIR/backend/.venv/bin/pip" install -r "$PROJECT_DIR/backend/requirements.txt"
 
+# Konfigurasi disimpan di file .env (di luar kode). Buat dari contoh bila belum ada.
+if [[ ! -f "$PROJECT_DIR/.env" ]]; then
+  cp "$PROJECT_DIR/.env.example" "$PROJECT_DIR/.env"
+  chmod 600 "$PROJECT_DIR/.env"
+  echo "File .env dibuat dari .env.example. Ganti SECRET_KEY di $PROJECT_DIR/.env sebelum production."
+fi
+
 sudo tee "/etc/systemd/system/${SERVICE_NAME}.service" >/dev/null <<UNIT
 [Unit]
 Description=Aplikasi Manajemen Tugas Mahasiswa (FastAPI)
@@ -33,7 +40,7 @@ After=network.target
 [Service]
 User=${APP_USER}
 WorkingDirectory=${PROJECT_DIR}/backend
-Environment=SECRET_KEY=GANTI_DENGAN_SECRET_RANDOM_YANG_PANJANG
+EnvironmentFile=${PROJECT_DIR}/.env
 ExecStart=${PROJECT_DIR}/backend/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
 Restart=always
 RestartSec=5

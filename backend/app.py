@@ -1,4 +1,3 @@
-import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -7,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
+import config
 from data.seed import seed
 from routes import auth, dashboard, mahasiswa, mata_kuliah, tugas
 
@@ -16,7 +16,7 @@ FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    if os.environ.get("SEED_DATA") == "1":
+    if config.SEED_DATA:
         seed()
     yield
 
@@ -28,15 +28,11 @@ app = FastAPI(
     version="1.0.0",
 )
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-ganti-di-produksi")
-app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax")
+app.add_middleware(SessionMiddleware, secret_key=config.SECRET_KEY, same_site="lax")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://aplikasi-manajemen-tugas-frontend.vercel.app",
-        "https://aplikasi-manajemen-tugas-frontend-mrcqn4mnz-mutiara1904.vercel.app",
-    ],
+    allow_origins=config.CORS_ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

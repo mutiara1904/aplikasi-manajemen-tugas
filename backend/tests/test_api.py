@@ -7,6 +7,10 @@ from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+# Tes harus berjalan bersih dan tidak bergantung pada file .env milik developer.
+# Diset sebelum config dimuat; environment variable menang atas isi .env.
+os.environ["SEED_DATA"] = "0"
+
 from app import app  # noqa: E402
 from services.store import store  # noqa: E402
 
